@@ -1,6 +1,6 @@
-# Farmer Marketplace Management System
+# smart-farmer-marketplace
 
-A full-stack Farmer Marketplace Management System built with a Node.js/Express backend and static frontend pages.
+A full-stack Farmer Marketplace Management System built with Node.js, Express, and a local JSON database backend for crop management, farmer onboarding, inventory tracking, and buyer connectivity.
 
 ## Repository Structure
 
@@ -49,3 +49,4 @@ A full-stack Farmer Marketplace Management System built with a Node.js/Express b
 ## License
 
 This project is licensed under the MIT License. See `LICENSE` for details.
+
