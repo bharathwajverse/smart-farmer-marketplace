@@ -1,0 +1,10 @@
+{
+  "name": "farmer-marketplace-root",
+  "version": "1.0.0",
+  "description": "Root wrapper to handle commands",
+  "scripts": {
+    "postinstall": "cd backend && npm install",
+    "init-db": "cd backend && node initDb.js",
+    "start": "cd backend && node server.js"
+  }
+}

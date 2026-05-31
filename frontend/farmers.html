@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmers - Farmer Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-leaf" style="color: var(--accent-color); font-size: 24px;"></i>
+            <h2>Marketplace</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="farmers.html" class="active"><i class="fas fa-users"></i> Farmers</a></li>
+            <li><a href="crops.html"><i class="fas fa-seedling"></i> Crops</a></li>
+            <li><a href="orders.html"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+        </ul>
+        <div class="logout-btn">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-bar">
+            <h1>Manage Farmers</h1>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search farmers...">
+            </div>
+            <button class="btn btn-small" id="openAddModalBtn"><i class="fas fa-plus"></i> Add Farmer</button>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Farmers List</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                        <th>Joined Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="farmersTableBody">
+                    <!-- Rows will be injected here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="farmerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Farmer</h2>
+                <button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="farmerForm">
+                    <input type="hidden" id="farmerId">
+                    <div class="form-group">
+                        <label for="farmerName">Name</label>
+                        <input type="text" id="farmerName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="farmerPhone">Phone</label>
+                        <input type="text" id="farmerPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="farmerLocation">Location</label>
+                        <input type="text" id="farmerLocation" class="form-control" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button class="btn" id="saveFarmerBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/farmers.js"></script>
+</body>
+</html>

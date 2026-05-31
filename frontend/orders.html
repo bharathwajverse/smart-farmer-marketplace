@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Farmer Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-leaf" style="color: var(--accent-color); font-size: 24px;"></i>
+            <h2>Marketplace</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="farmers.html"><i class="fas fa-users"></i> Farmers</a></li>
+            <li><a href="crops.html"><i class="fas fa-seedling"></i> Crops</a></li>
+            <li><a href="orders.html" class="active"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+        </ul>
+        <div class="logout-btn">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-bar">
+            <h1>Manage Orders</h1>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search orders...">
+            </div>
+            <button class="btn btn-small" id="openAddModalBtn"><i class="fas fa-plus"></i> Add Order</button>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Orders List</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Crop</th>
+                        <th>Quantity (kg)</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <!-- Rows will be injected here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Order</h2>
+                <button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="orderForm">
+                    <input type="hidden" id="orderId">
+                    <div class="form-group">
+                        <label for="orderCustomer">Customer Name</label>
+                        <input type="text" id="orderCustomer" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderCrop">Crop</label>
+                        <select id="orderCrop" class="form-control" required>
+                            <!-- Options injected via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex; gap:15px;">
+                        <div style="flex:1;">
+                            <label for="orderQuantity">Quantity (kg)</label>
+                            <input type="number" step="0.01" id="orderQuantity" class="form-control" required>
+                        </div>
+                        <div style="flex:1;">
+                            <label for="orderTotal">Total Price ($)</label>
+                            <input type="number" step="0.01" id="orderTotal" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group" id="statusGroup" style="display: none;">
+                        <label for="orderStatus">Status</label>
+                        <select id="orderStatus" class="form-control">
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button class="btn" id="saveOrderBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

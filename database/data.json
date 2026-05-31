@@ -1,0 +1,25 @@
+{
+  "admins": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "password"
+    }
+  ],
+  "farmers": [
+    {
+      "id": 1,
+      "name": "jaswanth",
+      "phone": "73374839",
+      "location": "uppal",
+      "joined_date": "2026-05-18T06:17:28.504Z"
+    }
+  ],
+  "crops": [],
+  "orders": [],
+  "_auto_increment": {
+    "farmers": 2,
+    "crops": 1,
+    "orders": 1
+  }
+}
